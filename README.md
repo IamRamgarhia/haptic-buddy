@@ -11,13 +11,13 @@
 ![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-555?style=for-the-badge)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI-F05138?style=for-the-badge&logo=swift&logoColor=white)
 
-[Download](#-install) · [Features](#-features) · [How to use](#-how-to-use) · [Controllers](#%EF%B8%8F-supported-controllers) · [Games](#-how-to-enable-controller-vibration-in-mac-games) · [FAQ](#-faq) · [Uninstall](#%EF%B8%8F-uninstall)
+[Download](#-install) · [Features](#-features) · [How to use](#-how-to-use) · [Controllers](#%EF%B8%8F-supported-controllers) · [Games](#-how-to-enable-controller-vibration-in-mac-games) · [Vibration test](#-controller-vibration-test-on-mac) · [FAQ](#-faq) · [Uninstall](#%EF%B8%8F-uninstall)
 
 </div>
 
 ---
 
-Is your **controller vibration not working on Mac**? Most Mac games, including Apple Arcade, App Store, Steam and CrossOver games, send no rumble at all, or the rumble gets lost on its way to the controller. **Haptic Buddy** is a free, open-source menu-bar app that adds **console-style haptic feedback to any Mac game**. It listens to the game's sound, watches the screen and reads your button presses, and vibrates **only on real actions** such as a car crash, a gunshot, an explosion or taking damage, like a PlayStation game would. It doesn't buzz to every sound.
+Is your **controller vibration not working on Mac**? Most Mac games, including Apple Arcade, App Store, Steam and CrossOver games, send no rumble at all, or the rumble gets lost on its way to the controller. **Haptic Buddy** is a free, open-source **controller vibration app for Mac** (macOS, MacBook, iMac, Mac mini) that adds **console-style haptic feedback to any Mac game**. It listens to the game's sound, watches the screen and reads your button presses, and vibrates **only on real actions** such as a car crash, a gunshot, an explosion or taking damage, like a PlayStation game would. It doesn't buzz to every sound.
 
 > Works with games that never supported vibration. No game mods, no Steam Input, no Windows needed.
 
@@ -205,6 +205,15 @@ Vibration often gets lost on the way through Steam Input or Wine. Haptic Buddy d
 > The game lists above are examples of where it fits, not a guarantee for each title. Only Asphalt has been tested so far.
 > **Played something with it?** [Add your game](https://github.com/IamRamgarhia/haptic-buddy/issues/new?template=game-report.md) with the preset and settings that felt best, and it'll be listed here as tested.
 
+## 🧪 Controller vibration test on Mac
+Want to check that your controller's rumble motors work on a Mac? Haptic Buddy doubles as a **gamepad vibration tester**:
+- **Test** plays a short pulse on both motors.
+- **Try…** plays each effect (crash, impact, gunshot, explosion, damage, glass, low health), so you can feel left vs right, strong vs light, and on Switch controllers, low vs high HD Rumble frequencies.
+- The **Buttons** tab shows that each button is read. Set it to *Tap* and press it.
+- The controller's **battery %** appears at the top of the panel.
+
+If **Test** gives nothing, see the [controller brand tips](#other-brands-8bitdo-gamesir-evofox-cosmic-byte-redgear-and-more). Some third-party pads only rumble in certain modes.
+
 ## 🗑️ Uninstall
 ```bash
 pkill -x HapticBuddy
@@ -241,6 +250,24 @@ The controller is fine. The game, Steam or the Wine layer isn't sending rumble. 
 
 **Does it work with Steam games on Mac?**
 Yes. It works the same in Steam, App Store, Apple Arcade, Epic, CrossOver, Whisky, emulator and cloud-gaming games.
+
+**Does Asphalt 9 / Asphalt Legends support controller vibration?**
+Asphalt Legends supports controllers, but on Mac the controller usually doesn't vibrate. Haptic Buddy adds it: crashes, takedowns and nitro become rumble. It also helps when "Asphalt Legends controller not working" turns out to be just "no vibration".
+
+**My controller isn't vibrating in Fortnite, Cyberpunk 2077, F1 25 or Forza Horizon on Mac (GeForce NOW / Xbox Cloud / CrossOver). What can I do?**
+Cloud gaming and Wine often drop the rumble. Pick the browser, the GeForce NOW app or CrossOver as the **Game** in Haptic Buddy, and you'll feel the action again.
+
+**Is there a DualSense app for Mac?**
+Yes, this one. Haptic Buddy gives the DualSense rumble, trigger vibration and light-bar effects in every Mac game, and it's free. It turns game audio into haptics on macOS, much like Windows tools such as DSX do with their audio-to-haptics feature.
+
+**Which is the best controller for vibration on Mac / MacBook?**
+For the richest feel: the **Switch Pro Controller** (true HD Rumble) or the **PS5 DualSense** (rumble, trigger vibration, light bar). **Xbox Wireless** controllers are great too, with rumble and trigger motors. Budget pads (EvoFox, Cosmic Byte, Redgear…) work when they connect in Xbox, PS or Switch mode.
+
+**Do I need EvoFox or Cosmic Byte controller software on Mac?**
+No. Their apps are mostly for Windows or Android. Connect the controller over Bluetooth in a mode macOS recognises, and Haptic Buddy handles the vibration.
+
+**Does it disable vibration too?**
+Yes. Turn the switch off or press **Pause** (L3 + R3), or lower **Strength** for gentler rumble.
 
 **Does it vibrate all the time?**
 No. In **Hits & actions** mode it only vibrates on real events, such as crashes, gunshots, explosions and damage, and ignores engine drone, music and dialogue. Use the **Sensitivity** slider to adjust.
@@ -315,4 +342,4 @@ Bug reports, game reports, presets and pull requests are welcome. Please [open a
 ## 📄 License
 [MIT](LICENSE). Free to use, change and share.
 
-<sub>Keywords: Mac controller vibration, macOS controller rumble, controller vibration not working Mac, DualSense haptics Mac, PS5 controller vibration macOS, PS4 controller rumble Mac, Xbox controller vibration Mac, Switch Pro Controller HD Rumble Mac, Joy-Con rumble Mac, force feedback Mac games, audio to haptics, sound to vibration, game audio haptic feedback, add rumble to any game, haptic feedback for deaf gamers, Apple Arcade controller vibration, Steam Mac rumble, CrossOver controller vibration, Asphalt Legends controller vibration Mac, gamepad rumble app macOS, 8BitDo rumble Mac, 8BitDo Ultimate Mac vibration, GameSir controller Mac, GameSir T4 Mac, EvoFox controller Mac, EvoFox Elite Play Mac, Cosmic Byte controller Mac, Cosmic Byte Stellaris Mac, Redgear controller Mac, PowerA controller Mac vibration, Gulikit Mac, Flydigi Mac, Logitech gamepad Mac, wireless gamepad vibration MacBook, Bluetooth controller rumble MacBook, controller vibration MacBook Air, controller vibration Mac mini, iMac controller rumble, enable vibration in games on Mac, how to enable controller vibration on Mac, turn on controller vibration macOS, enable rumble Mac games, Asphalt controller vibration not working Mac, Asphalt 9 vibration Mac, Asphalt 8 Mac controller rumble, Asphalt Legends Unite Mac vibration, Steam controller vibration not working Mac, PS5 controller not vibrating on Mac, PS4 controller not vibrating MacBook, Xbox controller not vibrating Mac, GeForce NOW controller vibration Mac, Xbox Cloud Gaming vibration Mac, CrossOver rumble fix, Whisky controller vibration, OpenEmu rumble, Dolphin emulator rumble Mac, RetroArch rumble Mac, Resident Evil Mac controller vibration, Death Stranding Mac vibration, Cyberpunk 2077 Mac controller rumble, Genshin Impact Mac controller vibration, Minecraft controller vibration Mac, Roblox controller vibration Mac, Fortnite Mac controller vibration.</sub>
+<sub>Keywords: Mac controller vibration, macOS controller rumble, controller vibration not working Mac, DualSense haptics Mac, PS5 controller vibration macOS, PS4 controller rumble Mac, Xbox controller vibration Mac, Switch Pro Controller HD Rumble Mac, Joy-Con rumble Mac, force feedback Mac games, audio to haptics, sound to vibration, game audio haptic feedback, add rumble to any game, haptic feedback for deaf gamers, Apple Arcade controller vibration, Steam Mac rumble, CrossOver controller vibration, Asphalt Legends controller vibration Mac, gamepad rumble app macOS, 8BitDo rumble Mac, 8BitDo Ultimate Mac vibration, GameSir controller Mac, GameSir T4 Mac, EvoFox controller Mac, EvoFox Elite Play Mac, Cosmic Byte controller Mac, Cosmic Byte Stellaris Mac, Redgear controller Mac, PowerA controller Mac vibration, Gulikit Mac, Flydigi Mac, Logitech gamepad Mac, wireless gamepad vibration MacBook, Bluetooth controller rumble MacBook, controller vibration MacBook Air, controller vibration Mac mini, iMac controller rumble, enable vibration in games on Mac, how to enable controller vibration on Mac, turn on controller vibration macOS, enable rumble Mac games, Asphalt controller vibration not working Mac, Asphalt 9 vibration Mac, Asphalt 8 Mac controller rumble, Asphalt Legends Unite Mac vibration, Steam controller vibration not working Mac, PS5 controller not vibrating on Mac, PS4 controller not vibrating MacBook, Xbox controller not vibrating Mac, GeForce NOW controller vibration Mac, Xbox Cloud Gaming vibration Mac, CrossOver rumble fix, Whisky controller vibration, OpenEmu rumble, Dolphin emulator rumble Mac, RetroArch rumble Mac, Resident Evil Mac controller vibration, Death Stranding Mac vibration, Cyberpunk 2077 Mac controller rumble, Genshin Impact Mac controller vibration, Minecraft controller vibration Mac, Roblox controller vibration Mac, Fortnite Mac controller vibration, controller vibration test Mac, gamepad vibration tester Mac, controller vibration tester, mac game controller tester, controller vibration app, controller rumble app, gamepad vibration app, mac game controller app, macbook controller app, macos controller vibration, xbox controller mac no vibration, xbox controller mac rumble, ps5 controller mac vibration, dualsense mac app, dualsense macbook, dualsense mac steam, dualsense haptic feedback mac, dualsense audio to haptics Mac, audio to haptics Mac, DSX alternative Mac, switch pro controller macbook, switch pro controller mac steam, joycon mac steam, macos joycon support, 8bitdo mac compatible, evofox controller app, evofox controller software Mac, cosmic byte controller software Mac, does asphalt 9 support controller vibration, asphalt legends controller support, asphalt legends controller not working, asphalt 9 vibration, asphalt 8 vibration, geforce now controller vibration not working, geforce now controller rumble Mac, controller not vibrating steam, controller not vibrating fortnite, controller not vibrating cyberpunk, controller not vibrating f1 25, controller not vibrating forza horizon, how to enable controller vibration on steam, how to enable controller vibration on duckstation, force feedback macos, haptic feedback games Mac, best controller for macbook, best controller for mac gaming, macbook controller games, mac controller games, deaf gamers accessibility haptics.</sub>
