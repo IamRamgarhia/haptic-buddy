@@ -4,7 +4,7 @@
 
 # Haptic Buddy: controller vibration for every Mac game
 
-**Feel crashes, gunshots, explosions and hits on your PS5 DualSense, PS4 DualShock 4, Xbox, Switch Pro Controller or Joy-Con, even in Mac games that have no rumble support at all.**
+**Feel crashes, gunshots, explosions and hits on your PS5 DualSense, PS4 DualShock 4, Xbox, Switch Pro Controller, Joy-Con, 8BitDo, GameSir, EvoFox or Cosmic Byte controller, even in Mac games that have no rumble support at all.**
 
 [![Download for macOS](https://img.shields.io/badge/Download-macOS%2013%2B-orange?style=for-the-badge&logo=apple)](https://github.com/IamRamgarhia/haptic-buddy/releases/latest/download/HapticBuddy-macOS.zip)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
@@ -144,6 +144,26 @@ Make any button vibrate when you press it. This works with **no game sound at al
 | **Joy-Con (L / R / pair)** | Bluetooth | HD Rumble |
 | Other MFi / Game Controller–compatible pads | Bluetooth, USB | Rumble, if the controller supports haptics on macOS |
 
+### Other brands: 8BitDo, GameSir, EvoFox, Cosmic Byte, Redgear and more
+Haptic Buddy works with **any controller that macOS recognises** (it shows up in System Settings › Game Controllers). Most third-party pads do this by pretending to be an Xbox, PlayStation or Switch Pro controller. If yours has a mode switch, pick a mode with rumble:
+
+| Brand | Popular models | Tip for Mac |
+|---|---|---|
+| **8BitDo** | Ultimate, Ultimate C, Pro 2, SN30 Pro, Lite 2 | Use **Switch (S)** or **D** mode for rumble. Some models have no rumble in X mode. The Ultimate 2.4G has no rumble on Mac. |
+| **GameSir** | T4 Cyclone Pro, Nova Lite, G7, Kaleid, X2 | Use **Switch** or **Xbox** mode over Bluetooth. |
+| **EvoFox** | Elite Play, Elite X, One S, Phantom | Connect in Bluetooth / **Xbox (X-input)** mode. Rumble depends on the model. |
+| **Cosmic Byte** | Stellaris, Blitz, Ares, Nebula, C3070W | Use **X-input / Xbox** or **PS** mode. Rumble depends on the model. |
+| **Redgear** | Pro Series, Elite, Cosmo, Shadow Blade | Use **X-input** mode. Rumble depends on the model. |
+| **PowerA / PDP / Hori / Turtle Beach / Razer** | Xbox and Switch licensed pads | Licensed **Xbox Wireless** and **Switch Pro** style pads work like the originals. Many wired-only Xbox pads aren't seen by macOS. |
+| **Ant Esports, Amkette, Nacon, Logitech, Gulikit, Flydigi, Machenike, Zebronics** | Various | They work if they connect as Xbox, PlayStation or Switch Pro. Rumble depends on the model. |
+
+> **No rumble from your controller?**
+> 1. Press **Test** in Haptic Buddy.
+> 2. If you feel nothing, try the controller's other modes (usually by holding a button combination while turning it on).
+> 3. Some cheap pads simply don't expose their motors to macOS. **Button effects** and the **light bar** still work wherever the hardware allows.
+>
+> [Tell us](https://github.com/IamRamgarhia/haptic-buddy/issues/new?template=game-report.md) which controller and mode worked for you, and we'll add it here.
+
 ## 🏁 Tested games
 Asphalt Legends (Asphalt 9), plus any game that plays sound. The app doesn't need the game to support controllers or vibration.
 **Played something with it?** [Add your game](https://github.com/IamRamgarhia/haptic-buddy/issues/new?template=game-report.md) with the preset and settings that felt best.
@@ -246,4 +266,4 @@ Bug reports, game reports, presets and pull requests are welcome. Please [open a
 ## 📄 License
 [MIT](LICENSE). Free to use, change and share.
 
-<sub>Keywords: Mac controller vibration, macOS controller rumble, controller vibration not working Mac, DualSense haptics Mac, PS5 controller vibration macOS, PS4 controller rumble Mac, Xbox controller vibration Mac, Switch Pro Controller HD Rumble Mac, Joy-Con rumble Mac, force feedback Mac games, audio to haptics, sound to vibration, game audio haptic feedback, add rumble to any game, haptic feedback for deaf gamers, Apple Arcade controller vibration, Steam Mac rumble, CrossOver controller vibration, Asphalt Legends controller vibration Mac, gamepad rumble app macOS.</sub>
+<sub>Keywords: Mac controller vibration, macOS controller rumble, controller vibration not working Mac, DualSense haptics Mac, PS5 controller vibration macOS, PS4 controller rumble Mac, Xbox controller vibration Mac, Switch Pro Controller HD Rumble Mac, Joy-Con rumble Mac, force feedback Mac games, audio to haptics, sound to vibration, game audio haptic feedback, add rumble to any game, haptic feedback for deaf gamers, Apple Arcade controller vibration, Steam Mac rumble, CrossOver controller vibration, Asphalt Legends controller vibration Mac, gamepad rumble app macOS, 8BitDo rumble Mac, 8BitDo Ultimate Mac vibration, GameSir controller Mac, GameSir T4 Mac, EvoFox controller Mac, EvoFox Elite Play Mac, Cosmic Byte controller Mac, Cosmic Byte Stellaris Mac, Redgear controller Mac, PowerA controller Mac vibration, Gulikit Mac, Flydigi Mac, Logitech gamepad Mac, wireless gamepad vibration MacBook, Bluetooth controller rumble MacBook, controller vibration MacBook Air, controller vibration Mac mini, iMac controller rumble.</sub>
