@@ -5,6 +5,13 @@ import GameController
 struct HapticBuddyApp: App {
     @StateObject private var state = AppState()
 
+    init() {
+        // Docs helper: HB_SNAPSHOT=<dir> renders each tab to PNG and quits.
+        if let dir = ProcessInfo.processInfo.environment["HB_SNAPSHOT"] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { Snapshot.run(to: dir) }
+        }
+    }
+
     var body: some Scene {
         MenuBarExtra("Haptic Buddy", systemImage: "gamecontroller.fill") {
             ContentView().environmentObject(state)
@@ -38,7 +45,8 @@ struct ContentView: View {
     @AppStorage(Pref.eventAPI) private var eventAPI = false
 
     enum Tab: String, CaseIterable { case play = "Play", buttons = "Buttons", settings = "Settings" }
-    @State private var tab = Tab.play
+    @State private var tab: Tab
+    init(tab: Tab = .play) { _tab = State(initialValue: tab) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -269,6 +277,40 @@ struct ContentView: View {
             Slider(value: v, in: r)
             HStack { Text(left); Spacer(); Text(right) }
                 .font(.caption2).foregroundStyle(.tertiary)
+        }
+    }
+}
+
+/// Renders the panel's tabs to PNG files for the README (no screen-recording permission needed).
+@MainActor enum Snapshot {
+    static func run(to dir: String) {
+        let state = AppState()
+        state.apply(.racing)
+        var windows: [NSWindow] = []
+        for (i, tab) in ContentView.Tab.allCases.enumerated() {
+            let host = NSHostingView(rootView: ContentView(tab: tab).environmentObject(state)
+                .background(Color(nsColor: .windowBackgroundColor)))
+            let size = host.fittingSize
+            let w = NSWindow(contentRect: NSRect(x: CGFloat(40 + i * 380), y: 100, width: size.width, height: size.height),
+                             styleMask: [.borderless], backing: .buffered, defer: false)
+            w.contentView = host
+            w.orderFrontRegardless()
+            windows.append(w)
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+            for (w, tab) in zip(windows, ContentView.Tab.allCases) {
+                guard let v = w.contentView,
+                      let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(v.bounds.width * 2),
+                                                 pixelsHigh: Int(v.bounds.height * 2), bitsPerSample: 8,
+                                                 samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                                 colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)
+                else { continue }
+                rep.size = v.bounds.size   // 2x pixels for Retina-sharp screenshots
+                v.cacheDisplay(in: v.bounds, to: rep)
+                let url = URL(fileURLWithPath: dir).appendingPathComponent("\(tab.rawValue.lowercased()).png")
+                try? rep.representation(using: .png, properties: [:])?.write(to: url)
+            }
+            exit(0)
         }
     }
 }

@@ -57,7 +57,7 @@ final class EventServer {
         let pan = (o["pan"] as? Double) ?? 0
         if let name = (o["event"] as? String)?.lowercased() {
             let map: [String: GameEvent] = ["gunshot": .gunshot, "shot": .gunshot, "explosion": .explosion,
-                                            "impact": .impact, "crash": .impact, "glass": .glass,
+                                            "impact": .impact, "crash": .crash, "glass": .glass,
                                             "footstep": .footstep, "swing": .whoosh, "hit": .hit]
             guard let e = map[name] else { return }
             onEvent?(e, HapticPattern.forEvent(e, onset: nil), gain, pan)

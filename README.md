@@ -1,85 +1,249 @@
-# Haptic Buddy
-Menu-bar app (SwiftUI, macOS 13+) that makes your controller vibrate like a console game does: on crashes,
-hits, gunshots and explosions, plus any button you choose. It does not buzz to all sound.
+<div align="center">
 
-## Install
-Needs macOS 13 or later and the Xcode command line tools (`xcode-select --install`).
+<img src="docs/banner.png" alt="Haptic Buddy: controller vibration and rumble for every Mac game, on DualSense, Xbox, Switch Pro and Joy-Con" width="100%">
 
+# Haptic Buddy: controller vibration for every Mac game
+
+**Feel crashes, gunshots, explosions and hits on your PS5 DualSense, PS4 DualShock 4, Xbox, Switch Pro Controller or Joy-Con, even in Mac games that have no rumble support at all.**
+
+[![Download for macOS](https://img.shields.io/badge/Download-macOS%2013%2B-orange?style=for-the-badge&logo=apple)](https://github.com/IamRamgarhia/haptic-buddy/releases/latest/download/HapticBuddy-macOS.zip)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
+![Apple Silicon and Intel](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-555?style=for-the-badge)
+![Swift](https://img.shields.io/badge/Swift-SwiftUI-F05138?style=for-the-badge&logo=swift&logoColor=white)
+
+[Download](#-install) · [Features](#-features) · [How to use](#-how-to-use) · [Controllers](#%EF%B8%8F-supported-controllers) · [FAQ](#-faq) · [Uninstall](#%EF%B8%8F-uninstall)
+
+</div>
+
+---
+
+Is your **controller vibration not working on Mac**? Most Mac games, including Apple Arcade, App Store, Steam and CrossOver games, send no rumble at all, or the rumble gets lost on its way to the controller. **Haptic Buddy** is a free, open-source menu-bar app that adds **console-style haptic feedback to any Mac game**. It listens to the game's sound, watches the screen and reads your button presses, and vibrates **only on real actions** such as a car crash, a gunshot, an explosion or taking damage, like a PlayStation game would. It doesn't buzz to every sound.
+
+> Works with games that never supported vibration. No game mods, no Steam Input, no Windows needed.
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🎮 **Rumble for any game** | Turns game audio into vibration, so it works with every Mac game, including Asphalt, racing games, shooters, action games, emulators, cloud gaming and CrossOver/Whisky games. |
+| 💥 **Hits only, like a console** | A multi-band hit detector finds crashes, impacts, gunshots and explosions and ignores engine drone, music and dialogue. |
+| 🧠 **Recognises what happened** | Apple's on-device sound classifier tells a gunshot from an explosion or glass breaking, and each plays its own designed vibration. |
+| 🖥️ **Reads the screen** | Muzzle flashes, red "you got hit" edges, low-health warnings (with a heartbeat rumble) and camera shake become vibration. |
+| 🔘 **Vibrate on any button** | Give A, B, X, Y, L1/R1, L2/R2 triggers, sticks or the D-pad their own effect: Tap, Thud, Recoil (gun), Surge (nitro), Explosion, or Rumble while held. This works even with the game muted. |
+| 🎚️ **Two simple sliders** | **Strength** (soft to strong) and **Sensitivity** (big hits only to small hits too). That's all you need to tune. |
+| 🎯 **Presets per game type** | Balanced, Shooter, Racing, Action / Adventure, Horror, Rhythm / Music. Settings are remembered **per game**. |
+| 🕹️ **Real HD Rumble** | Switch Pro Controller and Joy-Con get true HD Rumble, with frequency that follows the sound. DualSense gets adaptive-trigger vibration and light-bar flashes. Xbox gets trigger motors. |
+| ↔️ **Left / right panning** | Hits on the left of the screen rumble the left side of the controller. |
+| 🎧 **Headphones are fine** | It captures the game's sound digitally, so speakers, headphones, AirPods or a low volume all work. |
+| ⏸️ **Pause from the controller** | Press **L3 + R3** to pause and resume. It also stays quiet in menus and cutscenes. |
+| 🔋 **Controller battery %** | Shown right in the menu bar panel. |
+| 🔒 **Private** | Everything runs on your Mac. No internet, no account, no tracking. |
+| 🧩 **Mod / script API** | Game mods and scripts can trigger exact effects over local UDP ([details](#-for-modders-and-developers)). |
+
+## 📸 Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/play.png" width="31%" alt="Haptic Buddy Play tab: game picker, presets, strength and sensitivity sliders for controller vibration on Mac">
+  <img src="docs/screenshots/buttons.png" width="31%" alt="Haptic Buddy Buttons tab: map any controller button to a vibration effect such as recoil, nitro or explosion">
+  <img src="docs/screenshots/settings.png" width="31%" alt="Haptic Buddy Settings tab: ignore menus and cutscenes, adaptive triggers, stereo rumble, start with game">
+</p>
+<p align="center"><b>Play</b> · <b>Buttons</b> · <b>Settings</b></p>
+
+## 📥 Install
+
+### Option 1: Download (easiest)
+1. Download **[HapticBuddy-macOS.zip](https://github.com/IamRamgarhia/haptic-buddy/releases/latest/download/HapticBuddy-macOS.zip)**. It runs on Apple Silicon and Intel, macOS 13 Ventura or later.
+2. Unzip it and drag **HapticBuddy.app** into your **Applications** folder.
+3. Open it. The app isn't notarized by Apple yet, so the first time:
+   - **macOS 15 Sequoia and later:** open it once. When macOS blocks it, go to **System Settings › Privacy & Security**, scroll down and click **Open Anyway**.
+   - **macOS 13–14:** right-click the app, choose **Open**, then click **Open**.
+   - Or, in Terminal:
+     ```bash
+     xattr -dr com.apple.quarantine /Applications/HapticBuddy.app
+     ```
+4. A 🎮 icon appears in the menu bar. Continue with [first-time setup](#first-time-setup).
+
+### Option 2: Build from source
+You need the Xcode command line tools (`xcode-select --install`).
 ```bash
-git clone <this repo> && cd HapticBuddy
+git clone https://github.com/IamRamgarhia/haptic-buddy.git
+cd haptic-buddy
 ./build.sh
 cp -R HapticBuddy.app /Applications/ && open /Applications/HapticBuddy.app
 ```
+If you have an Apple Development certificate, `build.sh` signs with it automatically, so macOS keeps your permissions after every rebuild. `RELEASE=1 ./build.sh` makes the universal zip.
 
-A gamepad icon appears in the menu bar. On first run:
-1. Allow **Screen & System Audio Recording** in System Settings › Privacy & Security, so the app can hear the game.
-   Switch Pro / Joy-Con also need **Input Monitoring**.
-2. Pick your game and a preset, then turn the switch on.
+### Update to a new version
+```bash
+pkill -x HapticBuddy; rm -rf /Applications/HapticBuddy.app
+```
+Then install the new version as above. Your settings are kept.
 
-If you have an Apple Development certificate, `build.sh` signs with it, so permissions survive rebuilds.
-Without one the app is ad-hoc signed, and macOS asks again after every rebuild. If permission looks stuck, run
-`tccutil reset ScreenCapture local.hapticbuddy` and allow it again.
+### First-time setup
+1. **Connect your controller** over Bluetooth or USB (System Settings › Bluetooth).
+2. Click the 🎮 menu-bar icon and turn on the **Haptic Buddy** switch.
+3. Allow **Screen & System Audio Recording** when asked (System Settings › Privacy & Security). This is how the app hears the game; nothing is recorded or saved. **Switch Pro / Joy-Con** also need **Input Monitoring**.
+4. Pick your **Game** and a **Preset**, then press **Test**. You should feel a pulse.
 
-Self-test: `./test.sh`.
+## 🎮 How to use
 
-**Controllers**:
-- DualSense: rumble, adaptive-trigger vibration and light bar.
-- DualShock 4 and Xbox: rumble.
-- Switch Pro and Joy-Con: HD Rumble.
-- Any other controller macOS supports with haptics also works.
+### Play tab
+- **Game**: choose the game to follow. The app vibrates only while that game is in front. *All apps* follows everything.
+- **Preset**: one click sets everything for a type of game:
 
-Games that already have native rumble keep it; this adds rumble to games that don't.
+  | Preset | Best for | What it does |
+  |---|---|---|
+  | **Balanced** | Most games | Hits and actions, medium sensitivity |
+  | **Shooter** | FPS, TPS | Gunshots and explosions punchier; **R2 = Recoil** |
+  | **Racing** | Asphalt, Forza-style, kart games | Crashes and impacts; **A = Surge (nitro)**; optional engine rumble |
+  | **Action / Adventure** | Hack-and-slash, platformers | More sensitive to hits and swings |
+  | **Horror** | Horror, survival | Deep, slow rumbles; heartbeat on low health |
+  | **Rhythm / Music** | Music and rhythm games | Follows the beat continuously |
 
-## The panel
-- **Play**
-  - Game, Preset.
-  - Style:
-    - *Hits & actions*: console-like, vibrates only on events.
-    - *Constant + hits*: adds continuous rumble and an optional racing engine.
-  - **Strength** and **Sensitivity** sliders. Sensitivity runs from "Big hits only" to "Small hits too".
-  - Sources: Sound, Screen, Light bar. Last events. Test / Try…, Pause.
-- **Buttons**: give any button an effect when pressed: Tap, Thud, Recoil (gun), Surge (nitro), Explosion,
-  or Rumble while held (triggers scale with how far you pull). This works with no game sound at all.
-- **Settings**:
-  - front-only;
-  - ignore menus and cutscenes;
-  - ignore dialogue and music;
-  - triggers confirm gunshots;
-  - heartbeat;
-  - trigger motors;
-  - stereo;
-  - racing engine (Constant style only);
-  - auto-start, login, mod events.
+- **Hits & actions** vs **Constant + hits**:
+  - *Hits & actions* (recommended) vibrates only on events, like a console game.
+  - *Constant + hits* also adds a continuous rumble that follows the game's sound. For racing games it can add an engine rumble driven by your throttle (R2), brake (L2) and steering.
+- **Strength**: how hard it vibrates.
+- **Sensitivity**: move left if it vibrates too often (*Big hits only*), right if it misses small bumps (*Small hits too*).
+- **Sound / Screen / Light bar**: turn each source on or off.
+- **Test** and **Try…** preview the effects (crash, impact, gunshot, explosion, damage, glass, low health).
+- **Pause**, or press **L3 + R3** on the controller.
 
-Settings are saved per game. Presets: Balanced, Shooter, Racing, Action, Horror, Rhythm.
+### Buttons tab
+Make any button vibrate when you press it. This works with **no game sound at all**.
 
-## How hits are detected
-1. **Multi-band spectral flux** (SuperFlux-style):
+| Effect | Feels like | Good for |
+|---|---|---|
+| **Tap** | Light click | Menus, reloads, gear shifts |
+| **Thud** | Heavy dull hit | Jump landings, melee, handbrake |
+| **Recoil** | Sharp crack + kick | Shooting (R2 / R1) |
+| **Surge** | Kick, then a rising push | Nitro, boost, dash |
+| **Explosion** | Big boom with a rumbling tail | Grenades, special attacks |
+| **Rumble while held** | Rumbles as long as you hold it (triggers: by how far you pull) | Accelerator, chainsaw, drift |
+
+**Button strength** sets how strong button effects are. **Clear all** removes every mapping.
+
+### Settings tab
+- **Only while the game is in front**: no vibration when you switch apps.
+- **Ignore sound in menus and cutscenes**: game sound only counts while you are actually using the controller.
+- **Ignore dialogue and soundtrack**: speech and music don't cause vibration.
+- **Trigger presses confirm gunshots**: a shot sound right after you pull R2 counts as *your* gunshot; enemy fire is felt softer.
+- **Heartbeat when health is low**: when the screen edges stay red.
+- **Trigger motors / adaptive triggers**: Xbox impulse triggers and DualSense trigger vibration.
+- **Left / right from stereo**: pans hits to the side they came from.
+- **Start when the game opens**, **Open at login**, **Accept events from game mods**.
+
+## 🕹️ Supported controllers
+
+| Controller | Connection | What you get |
+|---|---|---|
+| **PS5 DualSense / DualSense Edge** | Bluetooth, USB | Rumble, adaptive-trigger vibration, light-bar flashes |
+| **PS4 DualShock 4** | Bluetooth, USB | Rumble, light-bar flashes |
+| **Xbox Wireless / Series X\|S / One / Elite** | Bluetooth, USB | Rumble, trigger (impulse) motors |
+| **Nintendo Switch Pro Controller** | Bluetooth, USB | True **HD Rumble** (frequency follows the sound) |
+| **Joy-Con (L / R / pair)** | Bluetooth | HD Rumble |
+| Other MFi / Game Controller–compatible pads | Bluetooth, USB | Rumble, if the controller supports haptics on macOS |
+
+## 🏁 Tested games
+Asphalt Legends (Asphalt 9), plus any game that plays sound. The app doesn't need the game to support controllers or vibration.
+**Played something with it?** [Add your game](https://github.com/IamRamgarhia/haptic-buddy/issues/new?template=game-report.md) with the preset and settings that felt best.
+
+## 🗑️ Uninstall
+```bash
+pkill -x HapticBuddy
+rm -rf /Applications/HapticBuddy.app
+defaults delete local.hapticbuddy
+tccutil reset ScreenCapture local.hapticbuddy
+tccutil reset ListenEvent local.hapticbuddy
+```
+The commands, in order:
+1. Quit the app.
+2. Delete the app.
+3. Remove its settings.
+4. Remove the screen and audio permission.
+5. Remove the Input Monitoring permission.
+
+If you turned on *Open at login*, turn it off in the app first, or remove the app from System Settings › General › Login Items.
+
+## ❓ FAQ
+
+**Why is my controller vibration not working on Mac?**
+Most Mac games never send vibration, or it gets lost through Steam, CrossOver or Bluetooth. Haptic Buddy doesn't depend on the game: it creates the vibration itself from what you hear and see, and sends it straight to the controller.
+
+**Does Asphalt / Apple Arcade / Steam / CrossOver vibrate on Mac with Haptic Buddy?**
+Yes. Pick the game in the **Game** menu, choose a preset (e.g. *Racing* for Asphalt), and you'll feel crashes, hits and nitro.
+
+**Does it vibrate all the time?**
+No. In **Hits & actions** mode it only vibrates on real events, such as crashes, gunshots, explosions and damage, and ignores engine drone, music and dialogue. Use the **Sensitivity** slider to adjust.
+
+**Does it work with headphones, AirPods or a muted Mac?**
+Headphones and low volume: yes, because it reads the game's audio digitally. A game muted *inside its own settings*: sound detection can't hear it, but **button effects** and **screen effects** still work.
+
+**Can deaf or hard-of-hearing players use it to feel game sound?**
+Yes, that's a great use for it. Gunshots, explosions, crashes and damage all become vibration you can feel, panned to the side they come from. Choose *Constant + hits* to feel more of the soundscape.
+
+**Does it make DualSense haptics and adaptive triggers work on Mac?**
+It drives DualSense rumble, trigger vibration and the light bar for every game. It can't change the trigger *resistance* a PS5 game would set, because macOS doesn't expose that.
+
+**Does it work with the Switch Pro Controller's HD Rumble on Mac?**
+Yes. It talks to the controller directly and sends real HD Rumble, with the vibration frequency following the sound.
+
+**Is it safe? Does it record my screen?**
+Everything stays on your Mac. The app reads a tiny 160×90 copy of the game window and its audio in memory to detect events. Nothing is saved or uploaded, and it has no network access except the optional local mod port.
+
+**Will it slow my game down?**
+No. It analyses a tiny 160×90 picture and the audio in small chunks, so it uses very little CPU.
+
+**Is there a Windows version?**
+Not yet; Haptic Buddy is made for macOS.
+
+## 🛠️ Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| "Can't hear the game yet" | Allow **Screen & System Audio Recording** for HapticBuddy in System Settings › Privacy & Security, then turn the switch off and on. If it's already on but still not working, run `tccutil reset ScreenCapture local.hapticbuddy` and allow it again. |
+| No vibration at all | Press **Test**. If you feel nothing, reconnect the controller. Switch controllers need **Input Monitoring** permission. |
+| Vibrates too often | Move **Sensitivity** left, or turn on *Ignore dialogue and soundtrack*. |
+| Misses hits | Move **Sensitivity** right, raise **Strength**, and check that the right **Game** is picked. |
+| Nothing in menus | That's on purpose (*Ignore sound in menus and cutscenes*). |
+| Game not in the list | Start the game first, then press the ↻ refresh button. |
+
+## 🧑‍💻 For modders and developers
+Turn on **Accept events from game mods** in Settings, then send UDP JSON to `127.0.0.1:47800`:
+```bash
+echo -n '{"event":"explosion","intensity":0.8,"pan":-0.3}' | nc -u -w0 127.0.0.1 47800
+echo -n '{"left":0.6,"right":0.2,"duration":0.25,"sharpness":0.3}' | nc -u -w0 127.0.0.1 47800
+```
+Events: `gunshot`, `explosion`, `impact`, `crash`, `glass`, `footstep`, `swing`, `hit`.
+
+<details>
+<summary><b>How it works (technical)</b></summary>
+
+1. **Hit detection: multi-band spectral flux.** This is the SuperFlux method from music onset detection research.
    - Analysis: a 1024-point FFT every ~5 ms, with log magnitude so game volume matters little.
-   - Steady sounds ignored: a 3-bin max filter means engines and music that slide in pitch don't count.
-   - Hit test: a hit needs two of three bands (low 30–150 Hz, mid, high 2–8 kHz) rising together, so
-     broadband crashes count and engines, speech and music don't.
+   - Steady sounds ignored: a 3-bin maximum filter means engines and music that slide in pitch don't count.
+   - Hit test: a hit needs two of three bands (low 30–150 Hz, mid, high 2–8 kHz) rising together.
 2. **Adaptive threshold**: median + k·MAD of the last ~1.2 s.
    - k comes from the Sensitivity slider.
    - It is raised during dialogue and music and lowered in gunfights.
    - An automatic loop keeps busy scenes at about ≤2.5 hits per second.
-3. **Strength** is relative to this game's own big moments (95th percentile over ~20 s). A big crash locks
-   out its own debris until the sound drops away, so rapid gunfire still registers each shot.
-4. **Recognition**: Apple's sound classifier gives context (gunfight, explosion, music), and trigger pulls
-   confirm gunshots. Each hit plays a designed pattern: crash, impact, gunshot, explosion, glass…
-5. **Screen**: the game's window is captured at 160×90 and watched for:
-   - flashes, which turn a bassy hit into an explosion;
-   - red damage edges (low health starts a heartbeat);
-   - camera shake.
-6. **Output** at 100 Hz:
-   - Apple haptics (handles and trigger motors), DualSense trigger vibration and light bar;
-   - raw HD Rumble for Switch Pro / Joy-Con, with frequency following sharpness.
+3. **Strength** is relative to this game's own big moments (95th percentile over ~20 s). After a crash, its debris is locked out until the sound drops away, so rapid gunfire still registers every shot.
+4. **Recognition**: Apple's SoundAnalysis classifier gives context (gunfight, explosion, music, speech), and trigger presses confirm your own shots.
+5. **Screen**: ScreenCaptureKit captures the game window at 160×90, 30 fps, and looks for flashes, red damage edges, low health and camera shake (sub-pixel motion).
+6. **Output**: a 100 Hz mixer with designed patterns.
+   - Core Haptics on handles and triggers, DualSense trigger vibration and light bar.
+   - Raw HID **HD Rumble** for Switch Pro / Joy-Con (100–220 Hz low band, 250–390 Hz high band).
+   - Spin-up kick and minimum pulse length for the motors in Xbox and DualShock 4 pads; full power is capped after 300 ms.
 
-## Mod / script events
-Enable "Accept events from game mods" in Settings. Send UDP JSON to `127.0.0.1:47800`:
+Self-test: `./test.sh`
+</details>
 
-```
-echo -n '{"event":"explosion","intensity":0.8,"pan":-0.3}' | nc -u -w0 127.0.0.1 47800
-echo -n '{"left":0.6,"right":0.2,"duration":0.25,"sharpness":0.3}' | nc -u -w0 127.0.0.1 47800
-```
-Events: gunshot, explosion, impact, crash, glass, footstep, swing, hit.
+## 🤝 Contributing
+Bug reports, game reports, presets and pull requests are welcome. Please [open an issue](https://github.com/IamRamgarhia/haptic-buddy/issues) first for big changes.
+
+⭐ **If Haptic Buddy made your games feel better, star the repo** so other Mac gamers can find it.
+
+## 📄 License
+[MIT](LICENSE). Free to use, change and share.
+
+<sub>Keywords: Mac controller vibration, macOS controller rumble, controller vibration not working Mac, DualSense haptics Mac, PS5 controller vibration macOS, PS4 controller rumble Mac, Xbox controller vibration Mac, Switch Pro Controller HD Rumble Mac, Joy-Con rumble Mac, force feedback Mac games, audio to haptics, sound to vibration, game audio haptic feedback, add rumble to any game, haptic feedback for deaf gamers, Apple Arcade controller vibration, Steam Mac rumble, CrossOver controller vibration, Asphalt Legends controller vibration Mac, gamepad rumble app macOS.</sub>
